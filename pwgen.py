@@ -14,6 +14,7 @@ def generate_password(length=16, use_symbols=True):
 def main():
     length = 16
     use_symbols = True
+    count = 1
 
     args = sys.argv[1:]
     i = 0
@@ -21,19 +22,24 @@ def main():
         if args[i] == '-l' and i + 1 < len(args):
             length = int(args[i + 1])
             i += 2
+        elif args[i] == '-c' and i + 1 < len(args):
+            count = int(args[i + 1])
+            i += 2
         elif args[i] == '-n':
             use_symbols = False
             i += 1
         elif args[i] == '-h':
-            print("Usage: pwgen [-l length] [-n]")
+            print("Usage: pwgen [-l length] [-c count] [-n]")
             print("  -l  password length (default: 16)")
+            print("  -c  number of passwords (default: 1)")
             print("  -n  no symbols")
             sys.exit(0)
         else:
             print(f"Unknown option: {args[i]}")
             sys.exit(1)
 
-    print(generate_password(length, use_symbols))
+    for _ in range(count):
+        print(generate_password(length, use_symbols))
 
 if __name__ == "__main__":
     main()
